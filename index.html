@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management Company</title>
+
+    <style>
+        /* ---------- GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+        body {
+            background: #0c0c1d;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: white; }
+
+        /* ---------- NAVBAR ---------- */
+        nav {
+            width: 100%;
+            padding: 15px 50px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .logo img {
+            width: 45px;
+            height: 45px;
+            filter: brightness(5);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        nav ul li a {
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        nav ul li a:hover {
+            color: #c084fc;
+        }
+
+        /* ---------- HERO CAROUSEL ---------- */
+        .hero-carousel {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: slideShow 18s infinite;
+        }
+        .slide1 { background-image: url('https://images.unsplash.com/photo-1531058020387-3be344556be6'); }
+        .slide2 { background-image: url('https://images.unsplash.com/photo-1500534623283-312aade485b7'); animation-delay: 6s; }
+        .slide3 { background-image: url('https://images.unsplash.com/photo-1504386106331-3e4e71712b38'); animation-delay: 12s; }
+
+        @keyframes slideShow {
+            0%   { opacity: 0; }
+            5%   { opacity: 1; }
+            30%  { opacity: 1; }
+            35%  { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+        .hero-content p {
+            margin: 10px 0 20px;
+            font-size: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #8b5cf6, #ec4899);
+            color: white;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ---------- SECTIONS ---------- */
+        section { padding: 80px 50px; text-align: center; }
+        h2 { font-size: 36px; margin-bottom: 40px; }
+
+        /* ---------- SERVICES ---------- */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            background: rgba(255,255,255,0.07);
+            padding: 20px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.13);
+        }
+        .service-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        /* ---------- PORTFOLIO ---------- */
+        .portfolio {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .portfolio img {
+            width: 100%;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+        .portfolio img:hover { transform: scale(1.05); }
+
+        /* ---------- TESTIMONIAL ---------- */
+        .testimonial-wrapper { overflow: hidden; width: 100%; }
+        .testimonial-track {
+            display: flex;
+            gap: 30px;
+            animation: slide 18s linear infinite;
+        }
+        .testimonial-card {
+            min-width: 260px;
+            background: rgba(255,255,255,0.08);
+            padding: 20px;
+            border-radius: 18px;
+            text-align: center;
+        }
+        .testimonial-card img {
+            width: 90px; height: 90px;
+            border-radius: 50%; margin-bottom: 15px;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ---------- CONTACT (MODERN UI) ---------- */
+        .contact {
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact form {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            padding: 35px;
+            border-radius: 20px;
+
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .contact form input,
+        .contact form textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.07);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .contact form input:focus,
+        .contact form textarea:focus {
+            border-color: #c084fc;
+            background: rgba(255,255,255,0.12);
+            transform: scale(1.01);
+        }
+
+        .contact form textarea {
+            resize: none;
+            height: 140px;
+        }
+
+        .contact form button {
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(45deg, #8b5cf6, #ec4899);
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.5);
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background: rgba(255,255,255,0.05);
+            margin-top: 60px;
+            padding: 60px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1300px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            text-align: left;
+        }
+
+        .footer-logo {
+            width: 55px;
+            filter: brightness(5);
+            margin-bottom: 15px;
+        }
+
+        .newsletter-box {
+            display: flex; flex-direction: column; gap: 15px;
+        }
+        .newsletter-box input {
+            padding: 12px; border-radius: 8px; border: none;
+        }
+        .newsletter-box button {
+            padding: 12px; border: none; border-radius: 8px;
+            background: linear-gradient(45deg, #8b5cf6, #ec4899);
+            color: white; cursor: pointer;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            opacity: 0.6;
+        }
+
+        /* ===============================
+   RESPONSIVE DESIGN
+================================*/
+
+/* -------- Large Tablets & Small Laptops (max 1100px) -------- */
+@media (max-width: 1100px) {
+    nav {
+        padding: 15px 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+    }
+}
+
+/* -------- Tablets (max 900px) -------- */
+@media (max-width: 900px) {
+    nav ul {
+        gap: 20px;
+    }
+
+    section {
+        padding: 60px 30px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .services,
+    .portfolio {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+}
+
+/* -------- Mobile Landscape / Small Tablets (max 768px) -------- */
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 20px;
+    }
+
+    .logo img {
+        width: 35px;
+        height: 35px;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    .hero-content {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: 17px;
+    }
+
+    .btn {
+        padding: 10px 18px;
+        font-size: 15px;
+    }
+
+    .portfolio img {
+        height: auto;
+    }
+}
+
+/* -------- Mobile (max 600px) -------- */
+@media (max-width: 600px) {
+    nav {
+        padding: 12px 15px;
+    }
+
+    nav ul {
+        display: none; /* Hide menu for mobile (optional: I can add a hamburger if you want) */
+    }
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 50px 20px;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card img {
+        height: 140px;
+    }
+
+    .contact form {
+        padding: 25px;
+        width: 95%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-grid div {
+        margin-bottom: 25px;
+    }
+
+    .footer-logo {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* -------- Very Small Phones (max 400px) -------- */
+@media (max-width: 400px) {
+    .hero-content h1 {
+        font-size: 22px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    .contact form input,
+    .contact form textarea {
+        font-size: 14px;
+        padding: 12px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png">
+            EventCo
+        </div>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO CAROUSEL -->
+    <div class="hero-carousel">
+        <div class="hero-slide slide1"></div>
+        <div class="hero-slide slide2"></div>
+        <div class="hero-slide slide3"></div>
+
+        <div class="hero-content">
+            <h1>We Create Unforgettable Events</h1>
+            <p>Your vision, our execution. Weddings, Corporate Events & More.</p>
+            <a href="#contact" class="btn">Get a Quote</a>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <h2>Our Services</h2>
+
+        <div class="services">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6">
+                Wedding Planning
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6">
+                Corporate Events
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
+                Birthday Parties
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1472653816316-3ad6f10a6592">
+                Stage & Lights
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1497032205916-ac775f0649ae">
+                Concerts & Shows
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d">
+                Venue Decoration
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+        <h2>Our Portfolio</h2>
+        <div class="portfolio">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
+            <img src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc">
+            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30">
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section>
+        <h2>What Clients Say</h2>
+        <div class="testimonial-wrapper">
+            <div class="testimonial-track">
+
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg">
+                    <h3>Priya</h3>
+                    <p>"Amazing work! Everything was perfect!"</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg">
+                    <h3>Arjun</h3>
+                    <p>"Super professional team!"</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/women/65.jpg">
+                    <h3>Sanjana</h3>
+                    <p>"Top-tier decorations!"</p>
+                </div>
+
+                <!-- Duplicate for smooth infinite scroll -->
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg">
+                    <h3>Priya</h3>
+                    <p>"Amazing work! Everything was perfect!"</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg">
+                    <h3>Arjun</h3>
+                    <p>"Super professional team!"</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://randomuser.me/api/portraits/women/65.jpg">
+                    <h3>Sanjana</h3>
+                    <p>"Top-tier decorations!"</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+
+        <form>
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Email Address">
+            <input type="text" placeholder="Mobile Number">
+            <textarea placeholder="Write your message here..."></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+
+            <div>
+                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" class="footer-logo">
+                <h3>EventCo</h3>
+                <p>Premium end-to-end event management solutions.</p>
+            </div>
+
+            <div>
+                <h4>Solutions</h4>
+                <p>QR Event Reg</p>
+                <p>Event Solutions</p>
+                <p>Event Registration</p>
+                <p>Conference Reg</p>
+                <p>Corporate Reg</p>
+            </div>
+
+            <div>
+                <h4>Company</h4>
+                <p>Home</p>
+                <p>About</p>
+                <p>Features</p>
+                <p>Blog</p>
+                <p>Support</p>
+                <p>Contact Us</p>
+            </div>
+
+            <div>
+                <h4>Support</h4>
+                <p>Support Policy</p>
+                <p>Talk to Sales</p>
+                <p>FAQ</p>
+                <p>Help Center</p>
+            </div>
+
+            <div>
+                <h4>Subscribe to our newsletter</h4>
+                <div class="newsletter-box">
+                    <input type="email" placeholder="email@provider.com">
+                    <button>Subscribe</button>
+                </div>
+                <p style="font-size: 13px; margin-top: 10px;">By subscribing you agree to our privacy policy.</p>
+            </div>
+
+        </div>
+
+        <p class="footer-bottom">© 2025 EventCo. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
